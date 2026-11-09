@@ -25,8 +25,8 @@ cargo install task-track
 cargo install --path .
 
 # With Nix (flake): run, install, or enter the dev shell
-nix run github:manji0/track -- --help
-nix profile install github:manji0/track
+nix run github:manji-0/track -- --help
+nix profile install github:manji-0/track
 nix develop   # cargo, clippy, rustfmt, rust-analyzer, git, jj, python3
 ```
 
