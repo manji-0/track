@@ -4,7 +4,6 @@ __pycache__/
 
 # Rust
 /target/
-Cargo.lock
 
 # IDE
 .vscode/
@@ -23,3 +22,7 @@ Thumbs.db
 *.db-wal
 mutants.*/*
 task-*-todo-*
+
+# Nix
+/result
+/result-*
