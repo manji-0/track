@@ -2,7 +2,7 @@
 name = "task-track"
 version = "0.11.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.100"
 authors = ["manji0"]
 description = "Personal work-context manager for humans and coding agents (CLI + Web UI, XDG SQLite)"
 license = "MIT"
@@ -21,13 +21,13 @@ path = "src/main.rs"
 [dependencies]
 clap = { version = "4.6", features = ["derive"] }
 clap_complete = "4.6"
-rusqlite = { version = "0.40", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 directories = "6.0"
 thiserror = "2.0"
 chrono = { version = "0.4", features = ["serde"] }
 prettytable-rs = "0.10"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 regex = "1.13"
 html-escape = "0.3"
@@ -39,7 +39,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "
 tower-http = { version = "0.7", features = ["fs"] }
 
 # Templating
-minijinja = { version = "3.0", features = ["serde"] }
+minijinja = { version = "3.1", features = ["serde"] }
 
 # Real-time updates (SSE)
 tokio-stream = { version = "0.1", features = ["sync"] }

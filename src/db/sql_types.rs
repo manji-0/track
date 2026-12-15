@@ -4,13 +4,13 @@ use crate::models::{
     HttpUrl, LinkId, LinkIndex, RepoIndex, RepoLinkId, ScrapId, ScrapIndex, TaskAlias, TaskId,
     TaskRepoId, TicketId, TodoId, TodoIndex, WorktreeId,
 };
-use rusqlite::types::{FromSql, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
+use rusqlite::types::{Assign, FromSql, FromSqlResult, ToSql, ValueRef};
 
 macro_rules! impl_i64_sql {
     ($name:ty) => {
         impl ToSql for $name {
-            fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-                Ok(ToSqlOutput::from(self.as_i64()))
+            fn to_sql(&self, a: Assign) -> rusqlite::Result<()> {
+                self.as_i64().to_sql(a)
             }
         }
 
@@ -35,8 +35,8 @@ impl_i64_sql!(TaskRepoId);
 impl_i64_sql!(RepoIndex);
 
 impl ToSql for TicketId {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        self.as_str().to_sql()
+    fn to_sql(&self, a: Assign) -> rusqlite::Result<()> {
+        self.as_str().to_sql(a)
     }
 }
 
@@ -47,8 +47,8 @@ impl FromSql for TicketId {
 }
 
 impl ToSql for TaskAlias {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        self.as_str().to_sql()
+    fn to_sql(&self, a: Assign) -> rusqlite::Result<()> {
+        self.as_str().to_sql(a)
     }
 }
 
@@ -59,8 +59,8 @@ impl FromSql for TaskAlias {
 }
 
 impl ToSql for HttpUrl {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        self.as_str().to_sql()
+    fn to_sql(&self, a: Assign) -> rusqlite::Result<()> {
+        self.as_str().to_sql(a)
     }
 }
 

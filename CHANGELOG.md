@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Minimum supported Rust version is now 1.100 (`rust-version` 1.100, toolchain 1.100.1). Dependencies and the Nix flake's nixpkgs are updated to their latest releases.
+- The Nix flake builds with the toolchain pinned in `rust-toolchain.toml` (via rust-overlay) instead of nixpkgs' rustc, which can lag behind stable.
+
 ## [0.11.0] - 2026-11-04
 
 ### Added
